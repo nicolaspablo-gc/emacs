@@ -826,6 +826,9 @@
    nov-variable-pitch nil
    nov-text-width 75))
 
+(hook-defun python-mode-hook setup
+  (setq truncate-lines t))
+
 (hook-defun sql-mode-hook set-vars
   (setq-local
    cape-dabbrev-buffer-function

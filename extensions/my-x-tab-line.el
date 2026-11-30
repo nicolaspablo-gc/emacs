@@ -70,24 +70,32 @@ Assumes tab-line is a flat list of buffers."
   (interactive (list last-nonmenu-event))
   (my-x-tab-line-switch-to-sibling-tab 'left event))
 
+(defun my-x-tab-line--maybe-toggle ()
+  "Maybe toggle `tab-line-mode' in current buffer."
+  (tab-line-mode
+   (if (my-x-window-has-sibling-buffers-p) 1 -1)))
+
 (defun my-x-tab-line--maybe-toggle-on-buffer-change (window)
   "Toggle current buffer's `tab-line-mode' based on buffer changes."
   (when (windowp window)
     (with-selected-window window
-      (tab-line-mode
-       (if (my-x-window-has-sibling-buffers-p) 1 -1)))))
+      (my-x-tab-line--maybe-toggle))))
 
 (define-minor-mode my-x-tab-line-conditional-mode
   "Conditionally enable tab line mode based on window buffers."
   :lighter nil
-  (if my-x-tab-line-conditional-mode
-      (add-hook 'window-buffer-change-functions
-                #'my-x-tab-line--maybe-toggle-on-buffer-change
-                nil
-                t)
+  (cond
+   (my-x-tab-line-conditional-mode
+    (add-hook 'window-buffer-change-functions
+              #'my-x-tab-line--maybe-toggle-on-buffer-change
+              nil
+              t)
+    (add-hook 'after-revert-hook #'my-x-tab-line--maybe-toggle nil t))
+   ((not my-x-tab-line-conditional-mode)
     (remove-hook 'window-buffer-change-functions
                  #'my-x-tab-line--maybe-toggle-on-buffer-change
-                 t)))
+                 t)
+    (remove-hook 'after-revert-hook #'my-x-tab-line--maybe-toggle t))))
 
 (define-globalized-minor-mode my-x-tab-line-global-conditional-mode
   my-x-tab-line-conditional-mode
