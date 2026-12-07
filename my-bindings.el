@@ -143,6 +143,7 @@
    ("Wikipedia" . [simple-query "wikipedia.org" "wikipedia.org/wiki/" ""])
    ("SpanishDict" . [simple-query "https://spanishdict.com" "https://spanishdict.com/translate/" ""])))
 
+(setq-default left-margin-width 1 right-margin-width 1)
 (setq-default cursor-type 'bar)
 (setq-default line-spacing 2)
 (setq-default olivetti-body-width 0.65)
@@ -625,6 +626,11 @@
   (define-keymap :keymap prog-mode-map
     "<remap> <end-of-line>" #'mwim-end
     "<remap> <beginning-of-line>" #'mwim-beginning))
+
+(define-keys-after-load replace read-regexp-map
+  "<f2>" (command (insert "\\(\\)") (backward-char 2))
+  "<f3>" (command (insert "\\(.*\\)"))
+  "<f4>" (command (insert ".*")))
 
 (define-keymap :keymap search-map
   "SPC" #'replace-regexp

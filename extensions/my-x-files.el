@@ -27,8 +27,17 @@
 (require 'ffap)
 
 (defun my-x-files-copy-file-name (file)
+  "Copy FILE into the kill ring."
   (interactive (list (read-file-name "File: " nil nil nil (ffap-file-at-point))))
   (kill-new (message "%s" (expand-file-name file))))
+
+(defun my-x-files-cd-dwim ()
+  "`cd' proposing an appropiate default dir.
+It proposes the `default-directory' of the next window buffer or
+`next-buffer's."
+  (interactive)
+  ;; TODO
+  )
 
 (provide 'my-x-files)
 ;;; my-x-files.el ends here
