@@ -483,6 +483,7 @@
   ":" #'comment-dwim
   "<" #'beginning-of-buffer
   "<f8>" #'modal-mode
+  "<" (command (my-x-isearch-with-active-mark t))
   ">" #'my-x-isearch-with-active-mark
   "?" #'vundo
   "M-SPC" #'my-x-rect-string-rectangle
