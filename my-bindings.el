@@ -143,7 +143,6 @@
    ("Wikipedia" . [simple-query "wikipedia.org" "wikipedia.org/wiki/" ""])
    ("SpanishDict" . [simple-query "https://spanishdict.com" "https://spanishdict.com/translate/" ""])))
 
-(setq-default left-margin-width 1 right-margin-width 1)
 (setq-default cursor-type 'bar)
 (setq-default line-spacing 2)
 (setq-default olivetti-body-width 0.65)
@@ -859,7 +858,7 @@
 
 ;;;; Lists
 
-(add-to-list 'default-frame-alist '(undecorated . t))
+(add-to-list 'initial-frame-alist '(undecorated . t))
 
 (add-to-list 'global-mode-string
              '(telega-mode-line-mode telega-mode-line-format))
