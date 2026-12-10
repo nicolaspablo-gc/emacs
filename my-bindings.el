@@ -259,7 +259,7 @@
     " "
     display (min-width (6.0)))
    (project-mode-line project-mode-line-format)
-   (vc-mode vc-mode)
+   ;; (vc-mode vc-mode)
    "  "
    (eglot--managed-mode (" [" eglot--mode-line-format "] "))
    (tab-bar-mode nil global-mode-string)
