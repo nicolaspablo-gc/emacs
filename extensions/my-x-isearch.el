@@ -39,9 +39,9 @@
 (defun my-x-isearch-with-active-mark (&optional search-backward)
   "Activate mark and do isearch."
   (interactive "P")
-  (when (not (region-active-p))
-    (push-mark)
-    (activate-mark))
+  (when (region-active-p) (deactivate-mark))
+  (push-mark)
+  (activate-mark)
   (let (this-command) ;; Don't let the call to isearch mutate `this-command'.
     (funcall (if search-backward #'isearch-backward #'isearch-forward)))
   (unless isearch-success (deactivate-mark)))
@@ -59,6 +59,13 @@
   (my-x-isearch-with-active-mark search-backward)
   (when isearch-success
     (delete-region (region-beginning) (region-end))))()
+
+(defun my-x-isearch-transpose-regions (&optional search-backward)
+  "Use isearch to mark two regions and call `transpose-regions'."
+  (interactive "P")
+  (dotimes (i 3)
+    (my-x-isearch-with-active-mark search-backward))
+  (transpose-regions))
 
 (provide 'my-x-isearch)
 ;;; my-x-isearch.el ends here

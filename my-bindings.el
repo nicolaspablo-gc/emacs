@@ -491,7 +491,7 @@
   "<backspace>" #'modal-global-mode
   "RET" #'modal-mode
   "SPC" #'execute-extended-command
-  "T" #'transpose-regions
+  "T" #'my-x-isearch-transpose-regions
   "V" #'scroll-down-command
   "\"" #'my-x-simple-unpop-to-mark-command
   "\\" #'cycle-spacing
