@@ -71,5 +71,15 @@
   (call-interactively #'org-agenda-switch-to)
   (org-narrow-to-subtree))
 
+(defun my-x-org-add-log-entry (&optional before-point)
+  "Create a new log entry at point."
+  (interactive "P")
+  (when before-point
+    (ignore-errors (previous-line)))
+  (end-of-line)
+  (insert "\n- ")
+  (org-time-stamp 'with-hm)
+  (insert " "))
+
 (provide 'my-x-org)
 ;;; my-x-org.el ends here

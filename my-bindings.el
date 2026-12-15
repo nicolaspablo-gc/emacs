@@ -578,7 +578,7 @@
   "V" #'my-x-project-workspace-vterm
   "w" #'my-x-agent-shell-dwim
   "W" #'my-x-emacs-copy-current-file-name
-  "x" (command (modal-global-mode-disable) (my-x-vterm-dwim))
+  "x" (command (modal-global-mode-disable) (my-x-vterm-dwim current-prefix-arg))
   "X" #'my-x-project-workspace-execute-command
   "z" #'repeat
   "TAB" #'tab-bar-switch-to-recent-tab
