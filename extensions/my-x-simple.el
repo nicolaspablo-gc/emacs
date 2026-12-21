@@ -61,8 +61,6 @@ Finally, at any moment, if called with a prefix arg, then call `yank-from-kill-r
   (call-interactively
    (cond (yank-from-kill-ring #'yank-from-kill-ring)
          ((eq last-command #'yank) #'yank-pop)
-         ((eq last-command #'vterm-yank) #'vterm-yank-pop)
-         ((eq major-mode #'vterm-mode) #'vterm-yank)
          (t #'yank))
    t))
 
