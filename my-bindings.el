@@ -674,6 +674,7 @@
   "<f4>" nil
   "<f8>" nil
   "C-q" #'vterm-send-next-key
+  "<remap> <my-x-simple-yank-dwim>" #'vterm-yank
   "<remap> <my-x-rect-string-rectangle>" #'vterm-copy-mode
   "<remap> <kill-line>" (command (vterm-send "C-k"))
   "<remap> <kill-visual-line>" (command (vterm-send "C-k"))
