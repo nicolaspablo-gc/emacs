@@ -3,7 +3,7 @@
 ;; Copyright (C) 2026  Nicolas Pablo Gonzalez Carrasco
 
 ;; Author: Nicolas Pablo Gonzalez Carrasco <nico@laptop-nico>
-;; Keywords: 
+;; Keywords:
 
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by
@@ -41,7 +41,7 @@ This is useful for avoiding unintentional falltrough."
 
 (defun my-modes--make-empty-keymap (&optional full)
   "Make a sparse keymap with `my-modes--supress-keymap'.
-Use FULL to create a full keymap instead of an sparse one."    
+Use FULL to create a full keymap instead of an sparse one."
   (let ((map (if full (make-keymap) (make-sparse-keymap))))
     (my-modes--supress-keymap map)
     map))
@@ -103,9 +103,9 @@ shadowing.")
   :lighter " <MARK>"
   (if my-mark-mode
       (progn
-	(push-mark)
-	(add-hook 'deactivate-mark-hook #'my-mark-mode--deactivate-mark-hook)
-	(activate-mark))
+        (push-mark)
+        (add-hook 'deactivate-mark-hook #'my-mark-mode--deactivate-mark-hook)
+        (activate-mark))
     (deactivate-mark)))
 
 

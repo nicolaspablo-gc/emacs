@@ -470,6 +470,9 @@
 
 (keymap-set minibuffer-local-map "<remap> <keyboard-quit>" #'abort-minibuffers)
 
+(define-keymap :keymap modal-org-mode-map
+  "c" #'org-ctrl-c-ctrl-c)
+
 (define-keymap :keymap modal-mode-map
   "!" #'shell-command
   "'" #'pop-to-mark-command
@@ -502,7 +505,7 @@
   "e" #'end-of-line
   "f" #'forward-char
   "F" #'my-x-emacs-copy-current-file-name
-  "g" #'keyboard-quit
+  "g" goto-map
   "G" #'my-x-project-git-browse-remote-url
   "h" help-map
   "i" #'recenter-top-bottom
