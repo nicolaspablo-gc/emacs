@@ -97,6 +97,16 @@
 (setq tab-line-tab-name-function #'tab-line-tab-name-truncated-buffer)
 (setq telega-chat-show-avatars nil)
 (setq telega-notifications-msg-body-limit 0)
+(setq telega-mode-line-format
+      '("   "
+        (:eval
+         (let ((unread (telega-mode-line-unread-unmuted)))
+           (when unread
+             (concat
+              (nerd-icons-faicon "nf-fae-telegram"
+                                 :face 'nerd-icons-blue-alt   ; or any face, e.g. 'telega-blue
+                                 :v-adjust 0.10)
+              unread))))))
 (setq text-scale-mode-step 1.05)
 (setq theme-reload-themes '(ui-simple))
 (setq tramp-copy-size-limit nil)
@@ -430,6 +440,7 @@
   "j" #'link-hint-open-link)
 
 (define-keys-after-load eww eww-mode-map
+  "i" #'recenter-top-bottom
   "j" #'link-hint-open-link
   "-" #'text-scale-adjust
   "=" #'text-scale-adjust)
