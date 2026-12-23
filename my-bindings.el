@@ -271,7 +271,7 @@
    (project-mode-line project-mode-line-format)
    ;; (vc-mode vc-mode)
    "  "
-   (eglot--managed-mode (" [" eglot--mode-line-format "] "))
+   ;; (eglot--managed-mode (" [" eglot--mode-line-format "] "))
    (tab-bar-mode nil global-mode-string)
    " "
    (tab-bar-mode
@@ -714,6 +714,7 @@
   "M-SPC" #'wdired-finish-edit)
 
 (define-keymap :keymap window-prefix-map
+  "k" #'my-x-window-unset-sibling-buffers
   "1" #'delete-other-windows
   "\\" #'my-x-window-fit-to-fill-column)
 
@@ -928,7 +929,9 @@
  autorevert auto-revert-mode
  auto-dark auto-dark-mode
  eldoc eldoc-mode
- nerd-icons-dired nerd-icons-dired-mode
+ highlight-indent-guides highlight-indent-guides-mode
+ nerd-icons-dired
+ nerd-icons-dired-mode
  dired-x dired-omit-mode
  simple visual-line-mode)
 
